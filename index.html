@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Purrs & Paws</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Comic Neue', 'Poppins', sans-serif;
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    body {
+      background-image: url(dogcat.png);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      backdrop-filter: blur(4px);
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 24px;
+      padding: 40px 30px;
+      max-width: 700px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+    }
+
+    p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: #f0f0f0;
+      margin-bottom: 24px;
+    }
+
+    .paws {
+      font-size: 2rem;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      color: #eee;
+      font-size: 0.9rem;
+      z-index: 2;
+    }
+
+    /* Floating paw emojis */
+    .paw {
+      position: fixed;
+      font-size: 2rem;
+      opacity: 0.7;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes floatDown {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(100vh) rotate(-360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <!-- Floating paw emojis -->
+  <script>
+    const pawEmojis = ['🐾'];
+    for (let i = 0; i < 20; i++) {
+      const paw = document.createElement('div');
+      paw.classList.add('paw');
+      paw.textContent = pawEmojis[0];
+      paw.style.left = Math.random() * 100 + 'vw';
+      paw.style.animationDuration = 8 + Math.random() * 6 + 's';
+      paw.style.fontSize = 1 + Math.random() * 2 + 'rem';
+      paw.style.animationDelay = Math.random() * 5 + 's';
+      const direction = Math.random() > 0.5 ? 'floatUp' : 'floatDown';
+      paw.style.animationName = direction;
+      paw.style.animationTimingFunction = 'linear';
+      paw.style.animationIterationCount = 'infinite';
+      document.body.appendChild(paw);
+    }
+  </script>
+
+  <div class="content">
+    <div class="paws">🐾</div>
+    <h1>Purrs & Paws</h1>
+    <p>Purrs and Paws celebrates the simple joy of companionship and unity. Inspired by the timeless bond between cats and dogs, our project embodies friendship, positivity, and community spirit.</p>
+    <div class="paws">🐾</div>
+  </div>
+
+  <footer>© <span id="year"></span> Purrs & Paws — Spreading smiles, one paw at a time 🐱🐶</footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
